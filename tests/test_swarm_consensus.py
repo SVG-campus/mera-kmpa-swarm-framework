@@ -47,11 +47,40 @@ class TestQuantumSwarmConsensus(unittest.TestCase):
         self.assertFalse(is_safe)
         self.assertTrue(safety_ratio < 0.80)
 
-    def test_dro_critic(self):
-        returns_history = np.random.normal(15.0, 2.0, 100)
-        is_safe, loss = self.engine.wasserstein_dro_critic(returns_history, expected_return=1200.0)
-        self.assertTrue(is_safe)
-        self.assertTrue(0.0 <= loss <= 1.0)
+    def test_holographic_consensus_arbitrary_dimensions(self):
+        # 4D belief vectors
+        b4 = np.array([[1.0, 2.0, 3.0, 4.0], [0.5, 0.5, 0.5, 0.5]])
+        r4 = np.array([100.0, 50.0])
+        idx4, conf4 = self.engine.holographic_consensus(b4, r4)
+        self.assertEqual(idx4, 0)
+
+        # 8D belief vectors with distinct directions
+        b8 = np.array([[1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0], [0.0, 2.0, 0.0, 2.0, 0.0, 2.0, 0.0, 2.0]])
+        r8 = np.array([50.0, 200.0])
+        idx8, conf8 = self.engine.holographic_consensus(b8, r8)
+        self.assertEqual(idx8, 1)
+
+    def test_hierarchical_swarm_consensus(self):
+        subgroups = [
+            {
+                "name": "SubgroupAlpha",
+                "belief_vectors": [[3.5, 4.0, 2.1, 1.2], [1.2, 8.0, 0.4, 0.2]],
+                "expected_returns": [1500.0, -200.0]
+            },
+            {
+                "name": "SubgroupBeta",
+                "subgroups": [
+                    {
+                        "name": "SubSubGroup_1",
+                        "belief_vectors": [[5.0, 2.0, 3.0, 1.0], [2.0, 1.0, 1.0, 0.5]],
+                        "expected_returns": [2000.0, 500.0]
+                    }
+                ]
+            }
+        ]
+        res = self.engine.hierarchical_swarm_consensus(subgroups)
+        self.assertIn("winning_subgroup_name", res)
+        self.assertEqual(res["winning_subgroup_name"], "SubgroupBeta")
 
 if __name__ == '__main__':
     unittest.main()

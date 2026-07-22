@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "mera-kmpa-swarm-mcp-server": {
+      "command": "python",
+      "args": [
+        "c:/Users/svillalobosgonzalez1/Documents/GitHub/mera-kmpa-swarm-framework/mera_kmpa_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    "agi-cognitive-mcp-server": {
+      "command": "python",
+      "args": [
+        "c:/Users/svillalobosgonzalez1/Documents/GitHub/agi-cognitive-mcp-server/mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    "research-monorepo-mcp-server": {
+      "command": "python",
+      "args": [
+        "c:/Users/svillalobosgonzalez1/Documents/GitHub/Research/research_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

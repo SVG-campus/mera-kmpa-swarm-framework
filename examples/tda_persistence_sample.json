@@ -1,0 +1,71 @@
+{
+  "framework": "MERA-KMPA TDA Engine v1.0",
+  "point_count": 10,
+  "dimensions": 4,
+  "max_betti_0_components": 10,
+  "max_betti_1_cycles": 1,
+  "max_betti_2_voids": 0,
+  "betti_filtration_curve": [
+    {
+      "epsilon": 0.1,
+      "betti_0": 10,
+      "betti_1": 0,
+      "betti_2": 0
+    },
+    {
+      "epsilon": 0.3667,
+      "betti_0": 10,
+      "betti_1": 0,
+      "betti_2": 0
+    },
+    {
+      "epsilon": 0.6333,
+      "betti_0": 10,
+      "betti_1": 0,
+      "betti_2": 0
+    },
+    {
+      "epsilon": 0.9,
+      "betti_0": 9,
+      "betti_1": 0,
+      "betti_2": 0
+    },
+    {
+      "epsilon": 1.1667,
+      "betti_0": 9,
+      "betti_1": 0,
+      "betti_2": 0
+    },
+    {
+      "epsilon": 1.4333,
+      "betti_0": 6,
+      "betti_1": 0,
+      "betti_2": 0
+    },
+    {
+      "epsilon": 1.7,
+      "betti_0": 5,
+      "betti_1": 0,
+      "betti_2": 0
+    },
+    {
+      "epsilon": 1.9667,
+      "betti_0": 3,
+      "betti_1": 0,
+      "betti_2": 0
+    },
+    {
+      "epsilon": 2.2333,
+      "betti_0": 2,
+      "betti_1": 0,
+      "betti_2": 0
+    },
+    {
+      "epsilon": 2.5,
+      "betti_0": 1,
+      "betti_1": 1,
+      "betti_2": 0
+    }
+  ],
+  "market_regime_classification": "STABLE_HOMOLOGY"
+}
