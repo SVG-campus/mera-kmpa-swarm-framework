@@ -17,11 +17,23 @@ except ImportError:
 from typing import List, Dict, Tuple, Any
 
 class BettiTopologicalAnalyzer:
-    def __init__(self, max_dimension: int = 2):
+    def __init__(self, max_dimension: int = 2, metric: str = "euclidean"):
         self.max_dimension = max_dimension
+        self.metric = metric
 
-    def _pairwise_distances(self, X: np.ndarray) -> np.ndarray:
-        if HAS_SCIPY:
+    def _pairwise_distances(self, X: np.ndarray, metric: str = None) -> np.ndarray:
+        m = metric if metric else self.metric
+        if m == "fubini_study":
+            # Fubini-Study metric: d_FS([u], [v]) = arccos(|<u, v>| / (||u|| ||v||))
+            norms = np.linalg.norm(X, axis=-1, keepdims=True) + 1e-12
+            norm_X = X / norms
+            if np.iscomplexobj(X):
+                inner_prod = np.abs(np.dot(norm_X, norm_X.conj().T))
+            else:
+                inner_prod = np.abs(np.dot(norm_X, norm_X.T))
+            inner_prod = np.clip(inner_prod, 0.0, 1.0)
+            return np.arccos(inner_prod)
+        elif HAS_SCIPY and m == "euclidean":
             return squareform(pdist(X, metric='euclidean'))
         else:
             # Fallback pure NumPy Euclidean distance

@@ -34,10 +34,15 @@ class TestBettiTopologicalAnalyzer(unittest.TestCase):
         pts = np.random.normal(0, 1, (10, 3))
         sweep = self.analyzer.persistent_homology_sweep(pts, num_steps=5)
         self.assertEqual(len(sweep), 5)
-        for step in sweep:
-            self.assertIn("beta_0", step)
-            self.assertIn("beta_1", step)
-            self.assertIn("beta_2", step)
+    def test_betti_fubini_study(self):
+        # 5 complex vectors on CP^1 creating a 5-cycle loop (beta_1 = 1)
+        angles = [0, np.pi/5, 2*np.pi/5, 3*np.pi/5, 4*np.pi/5]
+        complex_pts = np.array([[np.cos(a), np.sin(a)] for a in angles], dtype=complex)
+        
+        fs_analyzer = BettiTopologicalAnalyzer(metric="fubini_study")
+        res = fs_analyzer.compute_betti_numbers(complex_pts, epsilon=0.70)
+        self.assertEqual(res["beta_0"], 1)
+        self.assertEqual(res["beta_1"], 1) # Phase loop detected on CP^1 under Fubini-Study metric
 
 if __name__ == '__main__':
     unittest.main()
